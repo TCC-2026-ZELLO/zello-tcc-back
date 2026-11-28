@@ -268,13 +268,13 @@ Abaixo está o catálogo completo dos **17 módulos** e **87 endpoints** exposto
 | `POST` | `/users` | Cadastrar novo usuário (Cliente, Profissional ou Estabelecimento) | Público |
 | `GET` | `/users/profile` | Obter perfil do usuário autenticado | JWT |
 | `GET` | `/users` | Listar todos os usuários cadastrados | JWT (`manager`) |
-| `GET` | `/users/:id` | Buscar usuário por ID | Público |
+| `GET` | `/users/:id` | Buscar usuário por ID | Autenticado (Admin / Próprio usuário) |
 | `PATCH` | `/users/:id` | Atualizar dados cadastrais do usuário | JWT (Próprio ou `admin`) |
 | `DELETE` | `/users/:id` | Remover conta de usuário | JWT (Próprio ou `admin`) |
 | `POST` | `/users/:id/append-client` | Vincular perfil de Cliente a um usuário existente | JWT |
 | `POST` | `/users/:id/append-professional` | Vincular perfil de Profissional a um usuário existente | JWT |
 | `POST` | `/users/:id/append-manager` | Vincular perfil de Gestor (Manager) a um usuário existente | JWT |
-| `PATCH` | `/users/:id/promote-to-admin` | Promover usuário a Administrador do sistema | Público / Interno |
+| `PATCH` | `/users/:id/promote-to-admin` | Promover usuário a Administrador do sistema | Autenticado (Admin) |
 
 ### 7.4. Estabelecimentos (`businesses`)
 | Método | Endpoint | Sumário | Autenticação / Role |
